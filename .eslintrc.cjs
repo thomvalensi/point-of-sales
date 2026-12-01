@@ -11,7 +11,7 @@ module.exports = {
     'react/jsx-uses-react': 'off',
     'react/no-unescaped-entities': 'off',
     'react/no-children-prop': 'off',
-    'react/no-unknown-property': 'warn',
+    'react/no-unknown-property': ['warn', { ignore: ['head-key'] }],
     'react-hooks/exhaustive-deps': 'warn',
     'react-hooks/rules-of-hooks': 'warn',
     'no-prototype-builtins': 'warn',
