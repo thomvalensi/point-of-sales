@@ -3,6 +3,7 @@ import { Menu, Transition } from "@headlessui/react";
 import { useTranslation } from "react-i18next";
 import { IconCheck, IconLanguage, IconMoon, IconSun } from "@tabler/icons-react";
 import { useTheme } from "@/Context/ThemeSwitcherContext";
+import { IconButton } from "@/Components/UI/Button";
 
 const LANGUAGES = [
     { code: "id", label: "Indonesia", short: "ID" },
@@ -32,10 +33,10 @@ export function ThemeToggle() {
     const label = darkMode ? t("nav.themeToLight") : t("nav.themeToDark");
 
     return (
-        <button
-            type="button"
+        <IconButton
+            label={label}
+            variant="ghost"
             onClick={themeSwitcher}
-            aria-label={label}
             title={label}
             className={BUTTON_CLASS}
         >
@@ -44,7 +45,7 @@ export function ThemeToggle() {
             ) : (
                 <IconMoon size={20} strokeWidth={1.5} />
             )}
-        </button>
+        </IconButton>
     );
 }
 
@@ -78,24 +79,24 @@ export function LanguageMenu() {
             >
                 <Menu.Items className="absolute right-0 mt-2 w-44 origin-top-right rounded-xl bg-white dark:bg-slate-800 shadow-lg ring-1 ring-slate-200 dark:ring-slate-700 focus:outline-none overflow-hidden p-1 z-50">
                     {LANGUAGES.map((lang) => (
-                        <Menu.Item key={lang.code} as={Fragment}>
-                            {({ active }) => (
-                                <button
-                                    type="button"
-                                    onClick={() => applyLanguage(i18n, lang.code)}
-                                    className={`w-full flex items-center justify-between gap-3 px-3 py-2 text-sm rounded-lg transition-colors ${
-                                        active ? "bg-slate-100 dark:bg-slate-700" : ""
-                                    } ${
-                                        current.code === lang.code
-                                            ? "text-primary-600 dark:text-primary-400 font-semibold"
-                                            : "text-slate-700 dark:text-slate-200"
-                                    }`}
-                                >
-                                    <span>{lang.label}</span>
-                                    {current.code === lang.code && (
-                                        <IconCheck size={14} strokeWidth={2} />
-                                    )}
-                                </button>
+                        <Menu.Item
+                            key={lang.code}
+                            as="button"
+                            type="button"
+                            onClick={() => applyLanguage(i18n, lang.code)}
+                            className={({ active }) =>
+                                `w-full flex items-center justify-between gap-3 px-3 py-2 text-sm rounded-lg transition-colors ${
+                                    active ? "bg-slate-100 dark:bg-slate-700" : ""
+                                } ${
+                                    current.code === lang.code
+                                        ? "text-primary-600 dark:text-primary-400 font-semibold"
+                                        : "text-slate-700 dark:text-slate-200"
+                                }`
+                            }
+                        >
+                            <span>{lang.label}</span>
+                            {current.code === lang.code && (
+                                <IconCheck size={14} strokeWidth={2} />
                             )}
                         </Menu.Item>
                     ))}
